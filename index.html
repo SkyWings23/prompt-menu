@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提示词点菜台 · Prompt Menu</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <h1>🍜 <span id="uiTitle">提示词点菜台</span></h1>
+    <span class="sub" id="uiSub"></span>
+    <span class="spacer"></span>
+    <span class="lang-box">
+      <span id="uiLangLabel">界面</span>
+      <select id="uiLang">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+    </span>
+    <span class="lang-box">
+      <span id="uiOutLangLabel">输出</span>
+      <select id="outLang">
+        <option value="auto">自动</option>
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="bi">双语</option>
+      </select>
+    </span>
+    <button id="btnCopy" class="primary"></button>
+    <button id="btnDownload"></button>
+    <button id="btnReset" class="ghost"></button>
+  </div>
+  <nav class="cats" id="catNav"></nav>
+</header>
+
+<div class="layout">
+  <div class="col">
+    <div class="cat-head" id="catHead"></div>
+    <div id="fields"></div>
+    <div class="card extra-box" id="extraCard">
+      <h2><span class="num">★</span><span id="extraTitle"></span></h2>
+      <div class="hint" id="extraHint"></div>
+      <div class="toggle-grid" id="extraToggles"></div>
+      <label class="field" id="extraTextLabel"></label>
+      <textarea id="extraText" placeholder=""></textarea>
+    </div>
+  </div>
+
+  <div class="col out-col">
+    <div class="card">
+      <div class="out-bar">
+        <h2 style="margin:0"><span class="num">→</span><span id="outTitle"></span></h2>
+        <span class="count" id="count">0</span>
+      </div>
+      <div class="out-bar">
+        <button id="btnSave" class="ghost"></button>
+        <button id="btnLoad" class="ghost"></button>
+        <button id="btnCopy2" class="primary"></button>
+      </div>
+      <textarea id="out" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+</div>
+<div class="footer-note" id="footerNote"></div>
+<div class="toast" id="toast"></div>
+
+<script src="data/categories.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
