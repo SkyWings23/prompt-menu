@@ -8,7 +8,10 @@ window.PM_CATEGORIES = [
       genres: ['第一人称跑酷'], mechanics: [], gameplayDetail: '',
       styles: ['3A 写实', '超写实照片级', '电影级 CG'], techAll: true, tech: [],
       extraVisual: '', charFacesOn: true, charFaces: 10000000, sceneFacesOn: true, sceneFaces: 1000000000,
-      poly: [], delivery: [], extraDelivery: '', stack: true
+      poly: [], delivery: [], extraDelivery: '', stack: true,
+      mqModel: true, mqPropFaces: 100000, mqBuildingFaces: 5000000,
+      mqFit: true, mqGapMM: 0, mqEmbedCM: 2,
+      mqScene: true, mqAudit: true
     },
     fields: [
       { id: 'engine', type: 'radio', title: { zh: '引擎与获取方式', en: 'Engine' }, hint: { zh: '「本机查找」会告诉 AI 先在你电脑里找已装引擎，且只读、不碰任何东西。', en: 'Local lookup tells the AI to detect installed engines read-only.' }, options: [
@@ -68,6 +71,14 @@ window.PM_CATEGORIES = [
         ['场景每平方米微观细节，资产密度爆表，镜头随便拉近都经得起放大', '场景每平方米微观细节，资产密度爆表，镜头随便拉近都经得起放大', 'Micro detail per square meter, extreme asset density, holds up at any zoom'],
         ['提供面数实测截图与验收证据', '提供面数实测截图与验收证据', 'Provide measured polycount screenshots and verification evidence']
       ]},
+      { id: 'mqModel', type: 'toggle', title: { zh: '超爆炸模型精度（独立精雕高模 / 禁止基础几何体 / 工业级硬表面 / 多变体 / 8K PBR / 人物多面体）', en: 'Ultra-explosive model precision (unique sculpted high-poly / no primitives / industrial hard-surface / variants / 8K PBR / polyhedral character)' }, hint: { zh: '细节爆炸、模型爆炸、贴图爆炸；每颗螺丝都是真几何，禁止复制粘贴千篇一律。', en: 'Detail/material/model explosion; every screw is real geometry; no copy-paste repetition.' } },
+      { id: 'mqPropFaces', type: 'number', title: { zh: '单个小道具面数下限', en: 'Min triangles per small prop' }, default: 100000, when: (s) => s.mqModel },
+      { id: 'mqBuildingFaces', type: 'number', title: { zh: '单个建筑/大型结构面数下限', en: 'Min triangles per building/large structure' }, default: 5000000, when: (s) => s.mqModel },
+      { id: 'mqFit', type: 'toggle', title: { zh: '零悬浮 · 零穿模 · 零漏光（贴地贴墙 / 固定件 / 墙厚楼板门窗框 / 物理校验 / 1:1 比例）', en: 'Zero floating · zero clipping · zero light leaks (grounded / mounts / thick walls & frames / physics check / 1:1 scale)' }, hint: { zh: '所有物体必须落座在支撑面上，有真实固定件，禁止悬空、穿插、陷地、漏光。', en: 'Everything must rest on supports with real mounts; no hovering, interpenetration, sinking or light leaks.' } },
+      { id: 'mqGapMM', type: 'number', title: { zh: '最大允许悬浮间隙（mm）', en: 'Max allowed floating gap (mm)' }, default: 0, when: (s) => s.mqFit },
+      { id: 'mqEmbedCM', type: 'number', title: { zh: '最大允许嵌入墙/地深度（cm）', en: 'Max allowed wall/floor embedding (cm)' }, default: 2, when: (s) => s.mqFit },
+      { id: 'mqScene', type: 'toggle', title: { zh: '电影置景级超爆炸场景（每平方厘米细节 / 灯光爆炸 / 粒子爆炸 / 镜头感爆炸）', en: 'Film-set-grade ultra-explosive scene (per-cm² detail / lighting & particle & cinematic explosion)' }, hint: { zh: '每平方厘米都有微观细节，任意一帧都是电影概念图。', en: 'Micro detail in every cm²; any frame is a film concept-art still.' } },
+      { id: 'mqAudit', type: 'toggle', title: { zh: '全场景自动审计 + 360° 验收截图（悬浮/穿模/缺材质/破面/漏光全部必须为 0）', en: 'Full-scene automated audit + 360° acceptance screenshots (floating/clipping/missing material/broken faces/light leaks all must be 0)' }, hint: { zh: '自动修复循环直到全 0，附 360° 截图 + 白模/线框叠加 + 面数统计 + 审计报告。', en: 'Auto-fix loop until all zeros; attach 360° shots + clay/wireframe overlay + polycount stats + audit report.' } },
       { id: 'delivery', type: 'chips', title: { zh: '主菜单 / 窗口 / 设置 / 快捷方式', en: 'Menus / window / settings / shortcuts' }, options: [
         ['完整主菜单（实时 3D 动态背景）', '完整主菜单（实时 3D 动态背景）', 'Complete main menu (real-time 3D background)'], ['暂停/结算/加载/存档流程', '暂停/结算/加载/存档流程', 'Pause/results/loading/save flow'],
         ['完整设置菜单（画面/音频/控制/辅助）', '完整设置菜单（画面/音频/控制/辅助）', 'Full settings menu (video/audio/controls/accessibility)'], ['设置持久化保存', '设置持久化保存', 'Persistent settings'],
@@ -114,6 +125,41 @@ window.PM_CATEGORIES = [
       if (s.sceneFacesOn) poly.push(en ? 'Total level triangles ≥ ' + fmtN(s.sceneFaces) + ', carried by Nanite, with statistics screenshots; force LOD0, never drop LOD or Nanite precision.' : '整个关卡场景三角面总数 ≥ ' + fmtN(s.sceneFaces) + '（' + Number(s.sceneFaces).toLocaleString('en-US') + ' 面），Nanite 虚拟几何体承载，提供统计截图；最高画质预设强制 LOD0，永不自动降 LOD、不降 Nanite 精度。');
       if (s.poly.length) poly.push((en ? 'Hard requirements: ' : '硬性要求：') + gen(s.poly).join(en ? '; ' : '；') + (en ? '.' : '。'));
       if (poly.length) { L.push(''); L.push(en ? '【Polycount hard requirements】' : '【面数硬指标：少一个三角面都不行】'); poly.forEach(x => L.push('- ' + x)); }
+      if (s.mqModel || s.mqFit || s.mqScene || s.mqAudit) {
+        L.push('');
+        L.push(en ? '【Model & scene quality · ULTRA-EXPLOSIVE stacking (no explosion, no life)】' : '【模型与场景质量 · 超爆炸堆料条款（不爆炸不成活）】');
+        L.push(en ? 'This is not "good enough" — this is ultra-explosive visual bombardment maxing out the engine and GPU: detail explosion, density explosion, model explosion, lighting explosion, realism explosion, texture explosion, particle explosion; every frame is wallpaper-grade; holds up at 500% zoom under a microscope.' : '这不是“做个差不多”，这是把引擎和硬件榨干的超爆炸级视觉轰炸：细节爆炸、密度爆炸、模型爆炸、光影爆炸、真实感爆炸、贴图爆炸、粒子爆炸、材质爆炸，每一帧都是壁纸级爆炸画面，任何镜头拉近 500% 都经得起显微镜级审视。');
+        if (s.mqModel) {
+          L.push(''); L.push(en ? '◆ Model: ultra-explosive precision, no perfunctory geometry' : '◆ 一、模型：超爆炸精度，禁止一切敷衍');
+          L.push(en ? '- Every visible object is an independent sculpted high-poly asset; no primitive cubes/cylinders/spheres, whitebox, low-poly, placeholders, billboards/paper cutouts, or default engine assets; even distant LODs are refined high-poly.' : '- 全场景每一个可见物体都必须是独立精雕高模，禁止任何基础几何体、方块、圆柱、球体、白模、低模、占位物、布告板/纸片贴图、引擎默认资产；远景 LOD 也必须高模精修。');
+          L.push(en ? '- Polycount explosion: small prop ≥ ' + Number(s.mqPropFaces).toLocaleString('en-US') + ' tris; building/large structure ≥ ' + Number(s.mqBuildingFaces).toLocaleString('en-US') + ' tris; total scene ≥ multi-billion tris (Nanite), LOD0 in max quality.' : '- 面数爆炸：单个小道具 ≥ ' + fmtN(s.mqPropFaces) + ' 三角面，单个建筑/大型结构 ≥ ' + fmtN(s.mqBuildingFaces) + ' 三角面，整个场景总面数拉爆（Nanite 虚拟几何体承载）；最高画质全程 LOD0。');
+          L.push(en ? '- Every model carries full industrial hard-surface detail: bolts, rivets, screws, weld seams, clamps, flanges, pipes, valves, joints, bevels, grooves, grilles, louvres, nameplates, handles, keyholes, hinges, window/door frames, sills, seal strips, skirting, drip edges, drains, cracks, scratches, rust, peeling paint, stains, dust, moss, water marks, fingerprints, worn edges — every screw is real geometry, not painted on.' : '- 每个模型必须带全套工业级硬表面细节：螺栓、铆钉、螺丝、焊点、焊缝、卡箍、法兰、管线、阀门、接缝、倒角、凹槽、栅格、百叶、铭牌、门把、锁孔、合页、窗框、窗台、密封条、踢脚线、滴水线、排水口、裂纹、划痕、锈蚀、掉漆、污渍、灰尘、青苔、水痕、指纹、磨损边——每颗螺丝都是真几何，不是贴图糊弄。');
+          L.push(en ? '- Massive variants: no copy-paste repetition; every instance differs in orientation/position/scale/material/decals/wear/clutter; no two corners look the same.' : '- 同类物体必须有大量变体：禁止复制粘贴千篇一律，每个实例至少在朝向/位置/尺寸/材质/贴花/磨损/杂物上不同；全场景资产变体数量爆炸，没有两个一模一样的角落。');
+          L.push(en ? '- Material explosion: 8K–16K PBR everywhere with normal/height/displacement/POM parallax/curvature/cavity/AO/roughness/metalness/clearcoat/anisotropy/SSS/translucency; zero pink/checkerboard/missing textures, zero flat color, zero stretched UVs, broken faces, inverted normals, NaN, non-uniform scale.' : '- 材质爆炸：全部 8K–16K PBR 贴图，法线/高度/置换/视差 POM/曲率/腔体/AO/粗糙度/金属度/清漆/各向异性/次表面散射/透光全通道齐备；绝对禁止粉红材质、棋盘格、缺贴图、纯色平涂、拉伸 UV、破面、反面、NaN 爆面、非均匀缩放。');
+          L.push(en ? '- Character: protagonist ≥ 10M–30M tris, true 3D polyhedral high-poly (multi-angle facets / layered structure, no paper/billboard/stick figure); digital-human pores/vellus hair/SSS/Groom strands/corneal iris/fabric/leather/metal buckles; MetaHuman rig + Motion Matching; Chaos Cloth/Flesh fully on.' : '- 人物：主角 ≥ 1000 万–3000 万三角面，必须是真正立体多面体高模（多角度切面/层叠结构，非纸片/布告板/球棍人）；数字人级皮肤毛孔汗毛、SSS、Groom 数万根发丝、眼球角膜虹膜、布料纤维、皮革金属扣件；MetaHuman 级绑定与 Motion Matching；Chaos Cloth/Flesh 全开。');
+        }
+        if (s.mqFit) {
+          L.push(''); L.push(en ? '◆ Fit & anti-clipping: zero floating, zero clipping, zero light leaks' : '◆ 二、贴合与防穿模：零悬浮、零穿插、零漏光');
+          L.push(en ? '- Hard ground/wall fit: every object bottom rests exactly on its support; downward raycast shows gap ≤ ' + s.mqGapMM + 'mm (0 floating); no sinking, floor penetration, hovering, or half-embedded walls.' : '- 贴地/贴墙硬约束：所有物体底面必须精确落座在支撑面上，射线向下检测底部间隙 ≤ ' + s.mqGapMM + 'mm（0 悬浮）；禁止陷地、穿地、悬空、半截插进墙里。');
+          L.push(en ? '- Wall/ceiling/placed items need real mounts: triangle brackets, expansion bolts, hangers, steel cables, clamps, bases, table legs, shelves, pipe hangers, AC outdoor-unit brackets, sign steel frames, lamp cables — visibly anchored.' : '- 墙挂/吊挂/摆放物必须有真实固定件和支撑结构：三角支架、膨胀螺栓、吊杆、钢索、卡箍、底座、桌腿、货架、管线吊架、空调外机支架、招牌钢架、灯带吊线——看得见怎么贴牢的。');
+          L.push(en ? '- Clipping = 0: convex-hull/AABB intersection checks + physics colliders matching silhouette; zero interpenetration; wall embedding ≤ ' + s.mqEmbedCM + 'cm; stable stacking.' : '- 穿模检测 = 0：凸包/包围盒相交检测 + 物理碰撞体与模型外形匹配；物体之间零穿插，贴墙嵌入深度 ≤ ' + s.mqEmbedCM + 'cm，堆叠稳定。');
+          L.push(en ? '- Complete architecture: thick walls/floors/slabs, door/window frames, corner trims, complete ceilings, no hollow backs, no light leaks at seams, no holes, no void beyond the map.' : '- 建筑结构完整：墙有厚度、楼板有厚度、门窗有框、阴阳角收边、天花板完整、背面不镂空、接缝不漏光、无空洞、无地图外虚空穿帮。');
+          L.push(en ? '- Physics simulation check: run gravity test; everything lands without penetration, stacks stay stable.' : '- 物理模拟校验：运行物理引擎重力测试，所有物体落地不穿、堆叠不塌、可碰撞物体不穿透。');
+          L.push(en ? '- Scale calibration: 1:1 real-world dimensions (door 2.1m, step 15cm, handrail 1m) with a 1.7m human reference; no stretched scaling.' : '- 比例校准：全局 1:1 真实尺寸（门 2.1m、台阶 15cm、扶手 1m），以 1.7m 人物为尺，禁止拉伸变形。');
+        }
+        if (s.mqScene) {
+          L.push(''); L.push(en ? '◆ Scene: film-set-grade ultra-explosive visuals' : '◆ 三、场景：电影置景级超爆炸视觉');
+          L.push(en ? '- Hand-refine key areas + PCG/procedural detail fill; micro detail in every square centimeter: ground-hugging stain decals, puddle reflections, fallen leaves, dust, paper scraps, weeds, moss, vines, graffiti, posters, notices, sagging cables, utility poles, AC units, security grilles, drying racks, trash bins, street signs, broken glass, steam, rain streaks.' : '- 关键区域手工精修 + PCG 程序化细节补满，每平方厘米都有微观细节：污渍贴花贴地、积水倒影、落叶、灰尘、纸屑、杂草、苔藓、藤蔓、涂鸦、海报、告示、线缆垂坠、电线杆、空调外机、防盗网、晾衣架、垃圾桶、路牌、破玻璃、蒸汽、雨丝。');
+          L.push(en ? '- Lighting explosion: Lumen + hardware RT + MegaLights + Path Tracing + volumetric light/fog/clouds + god rays + neon city lights + mirror puddle reflections + day/night cycle + heavy rain/snow/thunderstorm + lens flare + film grain + chromatic aberration + cinematic HDR/ACES grading.' : '- 灯光爆炸：Lumen + 硬件光追 + MegaLights + Path Tracing + 体积光/体积雾/体积云 + 丁达尔光 + 霓虹万家灯火 + 积水镜面反射 + 动态昼夜 + 暴雨暴雪雷暴闪电 + 镜头眩光 + 胶片颗粒 + 色散 + 电影级 HDR/ACES 调色。');
+          L.push(en ? '- Particle explosion: Niagara fluids/fire/smoke/steam/sparks/embers/debris/glass shards/leaves/paper/rain ripples/dust/birds/aero trails; any frame is a film concept-art still.' : '- 粒子爆炸：Niagara 流体/火焰/烟雾/蒸汽/火花/余烬/碎屑/玻璃渣/落叶/飞纸/雨滴涟漪/灰尘/飞鸟/气动尾迹，随便截一帧都是电影概念图。');
+          L.push(en ? '- Cinematic explosion: every shot has foreground/midground/background depth, occlusion, layered lighting, environmental storytelling, lived-in feel, ruins, epic scale, photorealistic / hyper-realistic / 8K / film-grade CG / real-camera look.' : '- 镜头感爆炸：每一处构图有前景/中景/远景纵深、遮挡、光影层次、氛围叙事、烟火气、废墟感、史诗感、压迫感、超写实 photorealistic / hyper-realistic / 8K / 电影级 CG / 实景拍摄般。');
+        }
+        if (s.mqAudit) {
+          L.push(''); L.push(en ? '◆ Automated audit & acceptance: numbers or it did not happen' : '◆ 四、自动审计与验收：数字说话，没证据不算完成');
+          L.push(en ? '- Run a full-scene automated audit before delivery; the report must be all zeros: floating = 0 | not on ground/wall = 0 | clipping = 0 | missing/pink material = 0 | broken/inverted/NaN faces = 0 | light leak/holes = 0 | non-uniform scale = 0 | placeholders/primitives = 0. If any is non-zero, auto-fix loop until all zeros before delivering.' : '- 交付前必须运行全场景自动审计，输出报告且必须全部为 0：悬浮物体 = 0 ｜ 未贴墙/未落地 = 0 ｜ 穿模/穿插 = 0 ｜ 缺材质/粉红材质 = 0 ｜ 破面/反面/NaN = 0 ｜ 漏光/空洞 = 0 ｜ 非均匀缩放 = 0 ｜ 占位/基础几何体 = 0；如果任一不为 0，必须自动修复循环直到全为 0，再交付。');
+          L.push(en ? '- Provide evidence: 360° surround screenshots (top-down / look-up / ground-level / wall-side / corners / ceiling / contact close-ups) + clay/wireframe overlay screenshots + polycount stats + audit report text; missing evidence = not done; no fake claims.' : '- 必须附验收证据：360° 环绕截图（俯视/仰视/贴地/贴墙/角落/天花板/物体接触特写）+ 白模/线框叠加截图 + 面数统计截图 + 审计报告文本；缺证据直接判定未完成，不许虚报、不许嘴说做到。');
+        }
+      }
       if (s.delivery.length || s.extraDelivery.trim()) {
         L.push(''); L.push(en ? '【Main menu / window / settings / shortcuts & delivery】' : '【主菜单 / 窗口 / 设置 / 快捷方式与交付】');
         if (s.delivery.length) L.push('- ' + (en ? 'Must implement all of: ' : '必须包含并真正实现以下交付项：') + gen(s.delivery).join(en ? ', ' : '、') + (en ? '.' : '。'));
