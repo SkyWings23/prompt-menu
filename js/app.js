@@ -56,7 +56,7 @@
     const v = state.values[cat.id];
     (cat.fields || []).forEach(f => {
       if (v[f.id] === undefined) {
-        if (f.type === 'toggle') v[f.id] = false;
+        if (f.type === 'toggle') v[f.id] = f.default !== undefined ? f.default : ((cat.defaults && cat.defaults[f.id] !== undefined) ? cat.defaults[f.id] : true);
         else if (f.type === 'number') v[f.id] = f.default || 0;
         else if (f.type === 'radio' || f.type === 'text' || f.type === 'textarea') v[f.id] = f.default || '';
         else v[f.id] = [];
