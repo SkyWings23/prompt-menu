@@ -1,0 +1,5 @@
+# local logs & backups (never upload)
+server.out.log
+server.err.log
+index.dark.bak.html
+_upload.tar.gz
