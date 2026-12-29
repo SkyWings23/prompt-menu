@@ -11,7 +11,8 @@ window.PM_CATEGORIES = [
       poly: [], delivery: [], extraDelivery: '', stack: true,
       mqModel: true, mqPropFaces: 100000, mqBuildingFaces: 5000000,
       mqFit: true, mqGapMM: 0, mqEmbedCM: 2,
-      mqScene: true, mqAudit: true
+      mqScene: true, mqAudit: true,
+      tier: 'supernova', audio: ['24-bit/96kHz 无损音源', '7.1.4 声道 / Dolby Atmos 风格', 'HRTF 双耳耳机渲染', '光线追踪房间声学 / 卷积混响', 'MetaSounds 程序化音效', 'Quartz 节拍同步', '自适应动态恐怖配乐', '18Hz 次声波压迫感', 'AI 语音/怪物咆哮/异常变调人声', '音画同步 ≤ 20ms', '无爆音/削波/底噪']
     },
     fields: [
       { id: 'engine', type: 'radio', title: { zh: '引擎与获取方式', en: 'Engine' }, hint: { zh: '「本机查找」会告诉 AI 先在你电脑里找已装引擎，且只读、不碰任何东西。', en: 'Local lookup tells the AI to detect installed engines read-only.' }, options: [
@@ -55,7 +56,9 @@ window.PM_CATEGORIES = [
         ['次表面散射 SSS', '次表面散射 SSS', 'Subsurface scattering'], ['清漆层/各向异性/透光', '清漆层/各向异性/透光', 'Clearcoat / anisotropy / translucency'], ['贴花铺满/磨损做旧/污渍锈蚀', '贴花铺满/磨损做旧/污渍锈蚀', 'Decals / wear / grime / rust'],
         ['DLSS 超分 + 光线重建 + 帧生成 + Reflex', 'DLSS 超分 + 光线重建 + 帧生成 + Reflex', 'DLSS + Ray Reconstruction + Frame Gen + Reflex'], ['TSR', 'TSR', 'TSR'], ['FSR / XeSS', 'FSR / XeSS', 'FSR / XeSS'],
         ['HDR / 电影级调色 / ACES', 'HDR / 电影级调色 / ACES', 'HDR / cinematic grading / ACES'], ['胶片颗粒/色散/镜头眩光', '胶片颗粒/色散/镜头眩光', 'Film grain / chromatic aberration / lens flare'], ['景深/运动模糊/动态曝光', '景深/运动模糊/动态曝光', 'Depth of field / motion blur / auto exposure'],
-        ['Niagara 粒子/流体/火焰/烟雾/火花', 'Niagara 粒子/流体/火焰/烟雾/火花', 'Niagara particles / fluids / fire / smoke / sparks'], ['Chaos 物理/破坏/布料', 'Chaos 物理/破坏/布料', 'Chaos physics / destruction / cloth'], ['MetaSounds/Quartz/3D 空间音频', 'MetaSounds/Quartz/3D 空间音频', 'MetaSounds / Quartz / 3D spatial audio']
+        ['Niagara 粒子/流体/火焰/烟雾/火花', 'Niagara 粒子/流体/火焰/烟雾/火花', 'Niagara particles / fluids / fire / smoke / sparks'], ['Chaos 物理/破坏/布料', 'Chaos 物理/破坏/布料', 'Chaos physics / destruction / cloth'], ['MetaSounds/Quartz/3D 空间音频', 'MetaSounds/Quartz/3D 空间音频', 'MetaSounds / Quartz / 3D spatial audio'],
+        ['Path Tracing 1024/4096 采样', 'Path Tracing 1024/4096 采样', 'Path tracing 1024/4096 spp'], ['MegaLights 十万/百万级动态光源', 'MegaLights 十万/百万级动态光源', 'MegaLights 100k–1M dynamic lights'], ['16K–32K VSM 阴影', '16K–32K VSM 阴影', '16K–32K VSM shadows'], ['16K–32K PBR 贴图 + 16-bit 置换 + Nanite Tessellation', '16K–32K PBR 贴图 + 16-bit 置换 + Nanite Tessellation', '16K–32K PBR + 16-bit displacement + Nanite tessellation'],
+        ['高压电弧/闪电链/球状闪电/等离子体', '高压电弧/闪电链/球状闪电/等离子体', 'High-voltage arcs / chain lightning / ball lightning / plasma'], ['短路爆闪/变压器爆炸放电/垂落电线电火花/EMP', '短路爆闪/变压器爆炸放电/垂落电线电火花/EMP', 'Short-circuit flashes / transformer explosion discharge / sparking live wires / EMP'], ['静电尘埃/电视雪花噪点/幽灵粒子/黑雾触手', '静电尘埃/电视雪花噪点/幽灵粒子/黑雾触手', 'Static dust / TV static noise / ghost particles / black mist tendrils'], ['4K/8K 120fps 目标 + 拍照模式/Path Tracing 截图', '4K/8K 120fps 目标 + 拍照模式/Path Tracing 截图', '4K/8K 120fps target + photo mode / path-traced screenshots']
       ]},
       { id: 'extraVisual', type: 'textarea', title: { zh: '额外画面/场景要求（自由填写）', en: 'Extra visual / scene requirements' }, placeholder: { zh: '例如：暴雨夜赛博朋克旧城区，积水倒映霓虹，远景城市天际线……', en: 'e.g. Rainy cyberpunk district at night, puddles reflecting neon, skyline in the distance...' } },
       { id: 'charFacesOn', type: 'toggle', title: { zh: '人物面数硬指标', en: 'Character polycount requirement' }, hint: { zh: '主角模型三角面下限，Nanite Skinned Mesh，全程 LOD0。', en: 'Minimum triangles for the protagonist, Nanite skinned mesh, LOD0.' } },
@@ -79,6 +82,16 @@ window.PM_CATEGORIES = [
       { id: 'mqEmbedCM', type: 'number', title: { zh: '最大允许嵌入墙/地深度（cm）', en: 'Max allowed wall/floor embedding (cm)' }, default: 2, when: (s) => s.mqFit },
       { id: 'mqScene', type: 'toggle', title: { zh: '电影置景级超爆炸场景（每平方厘米细节 / 灯光爆炸 / 粒子爆炸 / 镜头感爆炸）', en: 'Film-set-grade ultra-explosive scene (per-cm² detail / lighting & particle & cinematic explosion)' }, hint: { zh: '每平方厘米都有微观细节，任意一帧都是电影概念图。', en: 'Micro detail in every cm²; any frame is a film concept-art still.' } },
       { id: 'mqAudit', type: 'toggle', title: { zh: '全场景自动审计 + 360° 验收截图（悬浮/穿模/缺材质/破面/漏光全部必须为 0）', en: 'Full-scene automated audit + 360° acceptance screenshots (floating/clipping/missing material/broken faces/light leaks all must be 0)' }, hint: { zh: '自动修复循环直到全 0，附 360° 截图 + 白模/线框叠加 + 面数统计 + 审计报告。', en: 'Auto-fix loop until all zeros; attach 360° shots + clay/wireframe overlay + polycount stats + audit report.' } },
+      { id: 'tier', type: 'radio', title: { zh: '堆料档位（越往后越爆炸）', en: 'Stacking tier (more explosive each step)' }, hint: { zh: '超新星 Level 4 = 1 亿–3 亿面主角/怪物、1000 亿面场景、4096 采样光追、百万光源、电弧/闪电/等离子全开、32K 贴图。', en: 'Supernova Lv4 = 100M–300M tris characters, 100B tris scene, 4096spp path tracing, 1M lights, arcs/lightning/plasma, 32K textures.' }, options: [
+        ['explode', '超爆炸', 'Ultra-Explosive'], ['nuke', '核爆', 'Nuke'], ['bigbang', '宇宙大爆炸 Level 3', 'Big Bang Lv3'], ['supernova', '超新星 Level 4 终极爆炸（电弧/闪电/等离子全开）', 'Supernova Lv4 (arc/lightning/plasma maxed)']
+      ]},
+      { id: 'audio', type: 'chips', title: { zh: '音质与音频模型（发烧级 / 影院级）', en: 'Audio quality & audio models (audiophile / cinema)' }, options: [
+        ['24-bit/96kHz 无损音源', '24-bit/96kHz 无损音源', '24-bit/96kHz lossless audio'], ['7.1.4 声道 / Dolby Atmos 风格', '7.1.4 声道 / Dolby Atmos 风格', '7.1.4 / Dolby Atmos style'], ['HRTF 双耳耳机渲染', 'HRTF 双耳耳机渲染', 'Binaural HRTF rendering'],
+        ['光线追踪房间声学 / 卷积混响', '光线追踪房间声学 / 卷积混响', 'Ray-traced room acoustics / convolution reverb'], ['声音反射/衍射/遮挡', '声音反射/衍射/遮挡', 'Sound reflection / diffraction / occlusion'], ['材质脚步切换', '材质脚步切换', 'Material-aware footsteps'],
+        ['MetaSounds 程序化音效', 'MetaSounds 程序化音效', 'MetaSounds procedural SFX'], ['Quartz 节拍同步', 'Quartz 节拍同步', 'Quartz beat sync'], ['自适应动态恐怖配乐', '自适应动态恐怖配乐', 'Adaptive horror score'],
+        ['18Hz 次声波压迫感', '18Hz 次声波压迫感', '18Hz infrasound pressure'], ['心跳/呼吸随恐惧值变化', '心跳/呼吸随恐惧值变化', 'Heartbeat/breath tied to fear'], ['AI 语音/怪物咆哮/异常变调人声', 'AI 语音/怪物咆哮/异常变调人声', 'AI voice / monster growls / pitch-shifted voices'],
+        ['音画同步 ≤ 20ms', '音画同步 ≤ 20ms', 'A/V sync ≤ 20ms'], ['无爆音/削波/底噪', '无爆音/削波/底噪', 'No clipping / noise / pops'], ['音量分类设置（主/音乐/音效/环境/语音/UI）', '音量分类设置（主/音乐/音效/环境/语音/UI）', 'Per-bus volume settings'], ['耳机声像定位验收', '耳机声像定位验收', 'Headphone localization acceptance']
+      ]},
       { id: 'delivery', type: 'chips', title: { zh: '主菜单 / 窗口 / 设置 / 快捷方式', en: 'Menus / window / settings / shortcuts' }, options: [
         ['完整主菜单（实时 3D 动态背景）', '完整主菜单（实时 3D 动态背景）', 'Complete main menu (real-time 3D background)'], ['暂停/结算/加载/存档流程', '暂停/结算/加载/存档流程', 'Pause/results/loading/save flow'],
         ['完整设置菜单（画面/音频/控制/辅助）', '完整设置菜单（画面/音频/控制/辅助）', 'Full settings menu (video/audio/controls/accessibility)'], ['设置持久化保存', '设置持久化保存', 'Persistent settings'],
@@ -159,6 +172,25 @@ window.PM_CATEGORIES = [
           L.push(en ? '- Run a full-scene automated audit before delivery; the report must be all zeros: floating = 0 | not on ground/wall = 0 | clipping = 0 | missing/pink material = 0 | broken/inverted/NaN faces = 0 | light leak/holes = 0 | non-uniform scale = 0 | placeholders/primitives = 0. If any is non-zero, auto-fix loop until all zeros before delivering.' : '- 交付前必须运行全场景自动审计，输出报告且必须全部为 0：悬浮物体 = 0 ｜ 未贴墙/未落地 = 0 ｜ 穿模/穿插 = 0 ｜ 缺材质/粉红材质 = 0 ｜ 破面/反面/NaN = 0 ｜ 漏光/空洞 = 0 ｜ 非均匀缩放 = 0 ｜ 占位/基础几何体 = 0；如果任一不为 0，必须自动修复循环直到全为 0，再交付。');
           L.push(en ? '- Provide evidence: 360° surround screenshots (top-down / look-up / ground-level / wall-side / corners / ceiling / contact close-ups) + clay/wireframe overlay screenshots + polycount stats + audit report text; missing evidence = not done; no fake claims.' : '- 必须附验收证据：360° 环绕截图（俯视/仰视/贴地/贴墙/角落/天花板/物体接触特写）+ 白模/线框叠加截图 + 面数统计截图 + 审计报告文本；缺证据直接判定未完成，不许虚报、不许嘴说做到。');
         }
+      }
+      var _tierZh = {
+        explode: '【堆料档位：超爆炸】细节爆炸、模型爆炸、贴图爆炸；主角 ≥ 1000 万–3000 万面，场景 ≥ 10 亿–50 亿面；Lumen + 硬件光追 + Nanite + 8K–16K PBR；零悬浮/零穿模/零漏光。',
+        nuke: '【堆料档位：核爆】角色 ≥ 3000 万–5000 万面，小道具 ≥ 50 万–200 万面，建筑 ≥ 2000 万–5000 万面，场景 ≥ 50 亿面；Path Tracing、MegaLights、Nanite、8K–16K PBR、电影级调色全开。',
+        bigbang: '【堆料档位：宇宙大爆炸 · Level 3】主角/怪物 ≥ 5000 万–1 亿面，小道具 ≥ 100 万–1000 万面，建筑 ≥ 1 亿面，场景总面数 ≥ 100 亿–500 亿面（Nanite 承载，LOD0）；Path Tracing 1024+ 采样、MegaLights 十万级光源、16K VSM、16-bit 置换+Nanite Tessellation；24-bit/96kHz 音源、7.1.4/Atmos、HRTF 双耳、光线追踪房间声学、18Hz 次声波、AI 语音/怪物咆哮、音画同步 ≤ 20ms；4K/8K 120fps、HDR10/ACES、拍照模式。',
+        supernova: '【堆料档位：超新星 · Level 4 终极爆炸（电弧/闪电/等离子全开）】主角/怪物 ≥ 1 亿–3 亿三角面，单个小道具 ≥ 500 万–5000 万面，单个建筑/大型结构 ≥ 5 亿面，整场景总三角面 ≥ 1000 亿面（Nanite 虚拟几何体承载，最高画质全程 LOD0）；Path Tracing 每像素 4096+ 采样、MegaLights 百万级动态光源、16K–32K 阴影、32K PBR 贴图 + 16-bit 置换 + Nanite Tessellation + 视差 POM；高压电弧/闪电链/球状闪电/等离子体/空气电离/静电尘埃/短路爆闪/变压器爆炸放电/垂落电线电火花/电视雪花/EMP 电磁脉冲全开——蓝白色电弧强光照亮整条走廊，金属表面真实导电反光；声音 24-bit/96kHz 无损 + 7.1.4 Atmos 风格 + HRTF 双耳 + 光线追踪房间声学 + 18Hz 次声波 + 自适应恐怖配乐 + AI 语音/怪物咆哮/异常变调人声 + 音画同步 ≤ 10ms + 无爆音/削波/底噪；4K/8K 120fps 目标 + HDR10/ACES 电影调色 + 暗角/色散/胶片颗粒/镜头脏污/镜头眩光；随便截一帧都是电影海报。'
+      };
+      var _tierEn = {
+        explode: '[Stacking tier: Ultra-Explosive] Detail/material/model explosion; protagonist 10M–30M tris, scene 1B–5B tris; Lumen + hardware RT + Nanite + 8K–16K PBR; zero floating/clipping/light leaks.',
+        nuke: '[Stacking tier: Nuke] Character 30M–50M tris, small props 500k–2M, buildings 20M–50M, scene 5B+ tris; Path Tracing, MegaLights, Nanite, 8K–16K PBR, cinematic grading all on.',
+        bigbang: '[Stacking tier: Big Bang Lv3] Protagonist/monster 50M–100M tris, props 1M–10M, buildings 100M+, scene 10B–50B tris (Nanite, LOD0); Path tracing 1024+ spp, MegaLights 100k+ lights, 16K VSM, 16-bit displacement + Nanite tessellation; 24-bit/96kHz audio, 7.1.4/Atmos, HRTF binaural, ray-traced room acoustics, 18Hz infrasound, AI voice/monster growls, A/V sync ≤ 20ms; 4K/8K 120fps, HDR10/ACES, photo mode.',
+        supernova: '[Stacking tier: Supernova · Level 4 ultimate explosion (arc/lightning/plasma maxed)] Protagonist/monster 100M–300M tris, small props 5M–50M, building 500M+, total scene 100B+ tris (Nanite, LOD0); Path tracing 4096+ spp, MegaLights 1M dynamic lights, 16K–32K shadows, 32K PBR + 16-bit displacement + Nanite tessellation + POM; high-voltage arcs, chain lightning, ball lightning, plasma, air ionization, static dust, short-circuit flashes, transformer explosion discharge, dangling live wires sparking, TV static, EMP pulse all on — blue-white arc light illuminates corridors, conductive metal reflections; 24-bit/96kHz lossless audio + 7.1.4 Atmos style + HRTF binaural + ray-traced room acoustics + 18Hz infrasound + adaptive horror score + AI voice/monster growls/pitch-shifted voices + A/V sync ≤ 10ms + no clipping/noise; 4K/8K 120fps target + HDR10/ACES + vignette/aberration/film grain/lens dirt/flare; every visible object independently hand-sculpted, zero repetition, zero placeholders, any frame is a film poster.'
+      };
+      if (s.tier) { L.push(''); L.push(en ? (_tierEn[s.tier] || _tierEn.supernova) : (_tierZh[s.tier] || _tierZh.supernova)); }
+      if (s.audio && s.audio.length) {
+        L.push('');
+        L.push(en ? '◆ Audio quality & audio models (audiophile / cinema grade)' : '◆ 音质与音频模型（发烧级 / 影院级）');
+        L.push('- ' + s.audio.map(function (x) { return en ? (window.PM_EN[x] || x) : x; }).join(en ? ', ' : '、') + (en ? '.' : '。'));
+        L.push(en ? 'Audio specs: 24-bit/96kHz lossless source, no clipping/pops/noise, A/V sync ≤ 10–20ms, 7.1.4 channel support, Dolby Atmos / DTS:X style spatial audio, headphone binaural HRTF, accurate 3D localization; ray-traced room acoustics/convolution reverb, reflection/diffraction/occlusion, material footsteps, Doppler, dynamic reverb zones; MetaSounds + Quartz sync + adaptive dynamic score; 18Hz infrasound pressure, heartbeat/breath, AI voice/monster growls/pitch-shifted voices; per-bus volume settings (master/music/SFX/ambience/voice/UI); headphone localization acceptance.' : '音频规格：24-bit/96kHz PCM 无损级音源、无爆音、无削波、无底噪、音画同步 ≤ 10–20ms、支持 7.1.4 声道、Dolby Atmos / DTS:X 风格空间音频、耳机双耳 HRTF 渲染、3D 空间声像定位准确（闭眼能听出脚步方向）；光线追踪房间声学/卷积混响、声音反射/衍射/遮挡、材质脚步（木地板/积水/瓷砖/地毯/玻璃渣）、多普勒、动态混响区、墙后闷响；MetaSounds 程序化合成音效 + Quartz 节拍同步 + 自适应动态配乐；心跳/呼吸/低频次声波 18Hz 压迫感、AI 语音/怪物咆哮/异常变调人声；支持音量分类设置（主/音乐/音效/环境/语音/UI）与静音；耳机声像定位验收。');
       }
       if (s.delivery.length || s.extraDelivery.trim()) {
         L.push(''); L.push(en ? '【Main menu / window / settings / shortcuts & delivery】' : '【主菜单 / 窗口 / 设置 / 快捷方式与交付】');
